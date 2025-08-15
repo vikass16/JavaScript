@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Object Model</title>
+</head>
+<body style="background-color: black; color: aquamarine;">
+    <ul class="langauge">
+        <li>JavaScript</li>
+    </ul>
+</body>
+
+<script>
+
+    // Addition of New Element
+
+    function addLanguage(langName){
+        const li = document.createElement('li');
+        li.innerHTML = `${langName}`  
+        document.querySelector('.langauge'). appendChild(li)
+    }
+    addLanguage("Java")
+    addLanguage("typeScript")
+
+    function addOptimizelang(langName){
+        const li = document.createElement('li')
+        li.appendChild(document.createTextNode(langName))
+        document.querySelector('.langauge').appendChild(li)
+    }
+    addOptimizelang("python")
+
+    // Edition / updation of existing element
+    const secondLang =  document.querySelector("li:nth-child(2)")
+    // secondLang.innerHTML = "Mojo"
+    const newli = document.createElement('li')
+    newli.textContent = "Mojjjo"
+    secondLang.replaceWith(newli)
+
+    // edit
+    const secondLang2 = document.querySelector("li:first-child")
+    secondLang2.outerHTML = '<li>Rust</li>'
+
+    // Remove 
+    const lastlang = document.querySelector("li:last-child")
+    lastlang.remove()
+</script>
+
+</html>

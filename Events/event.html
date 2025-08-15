@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Events</title>
+</head>
+<body style="background-color: #212121; color: aliceblue;">
+    <h2>Amazing images</h2>
+    <ul id="images">
+        <li> <img width="200px" src="https://images.pexels.com/photos/3260921/pexels-photo-3260921.jpeg" id="boy" alt=""> </li>
+        <li> <img width="200px" src="https://images.pexels.com/photos/1440476/pexels-photo-1440476.jpeg" id="japan" alt=""> </li>
+        <li> <img width="200px" src="https://images.pexels.com/photos/19210730/pexels-photo-19210730.jpeg" id="river" alt=""> </li>
+        <li> <img width="200px" src="https://images.pexels.com/photos/2115984/pexels-photo-2115984.jpeg" id="owl" alt=""> </li>
+        <li> <img width="200px" src="https://images.pexels.com/photos/169647/pexels-photo-169647.jpeg" id="city" alt=""> </li>
+        <li><a style="color: aquamarine;" href="https://google.com" id="google" >Google</a></li>
+    </ul>
+</body>
+
+<script>
+    // document.getElementById('owl').onclick = function(){
+    //     alert("Owl clicked")
+    // }
+
+    // attachEvent()
+    // jQuery - on
+
+    // type , timestamp, defaultPrevented
+    // target, toElement, srcElement, screenY
+    // altKey, ctrlkey, shiftKey, keyCode
+
+// -----------------------------------------------------------------------------------------
+    // document.getElementById('images').addEventListener('click', function(e){
+    //     console.log("Clicked inside ul");
+        
+    // },false) // bydefault event propogation is set as false 
+
+    //  document.getElementById('owl').addEventListener('click', function(e){
+    //     console.log("Clicked owl");
+    //     e.stopPropagation()
+        
+    // },false)
+
+    // document.getElementById('google').addEventListener('click',function(e){
+    //     e.preventDefault();
+    //     e.stopPropagation()
+    //     console.log("google clicked");
+        
+    // },false)
+
+// -------------------------------------------------------------------------------------------
+
+    // task : Click on any image and image got dissapeared
+
+    document.querySelector('#images').addEventListener('click', function(e){
+        console.log(e.target.tagName);
+        if (e.target.tagName === 'IMG') {
+            console.log(e.target.id);
+            
+           let removeIt = e.target.parentNode
+           removeIt.remove() 
+        }
+        
+        
+    },false)
+    
+  
+</script>
+</html>

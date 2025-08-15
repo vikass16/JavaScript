@@ -1,0 +1,48 @@
+
+ <!-- handler means nothing but a function -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="chai">Chai aur JavaScript</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+</body>
+
+<script>
+
+    const sayDate = function(str){
+       console.log(str,Date.now());
+    }
+   
+    // task is to start the interval on clicking 'start' and stop the evnt on clicking 'stop'.
+
+    let intervId; 
+  
+    document.querySelector("#start").addEventListener('click',function(){
+        if(!intervId){
+            intervId = setInterval(sayDate,1000,"Hello");
+            console.log("started");
+        }
+        
+    });
+
+    
+
+    document.querySelector("#stop").addEventListener('click', function(){
+        clearInterval(intervId);
+        intervId = null;
+        console.log("Stopped");
+        
+    })
+
+
+
+</script>
+</html>

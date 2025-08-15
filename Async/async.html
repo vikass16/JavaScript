@@ -1,0 +1,47 @@
+
+<!-- 
+ SetTimeOut()  will set the time for any method
+ clearTRimeOut() will stop the event before the given time
+ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="chai">Chai aur Code</h1>
+    <button id="stop">Stop</button>
+</body>
+
+<script>
+    const sayMyName = function(){
+        console.log("Vikas kumar");    
+    }
+
+    const changetext = function () {
+        document.querySelector('h1').innerHTML = "Best JavaScript seires"
+    }
+
+    const changeName = function(){
+        document.querySelector('h1').innerHTML = "Say My Name"  // select by tagName
+    }
+
+    const sayHerName = function(){
+        document.getElementById('chai').innerHTML = " Dainaaa"  // select by Id
+    }
+
+   // setTimeout(sayHerName,2000) // after two seconds function changeText will be called . I can call any function
+    
+    //Now what will i do , is going to stop the event means before 2 second if i click on stop it'll be stopped
+
+    const changeMe = setTimeout(sayHerName,2000)
+
+    document.querySelector("#stop").addEventListener('click', function(){
+        clearTimeout(changeMe)   // this method will stop the event
+        console.log("Stopped");
+    })
+</script>
+</html>
